@@ -1,0 +1,25 @@
+Package: PCMSims
+Title: S4 classes for phylogenetic comparative method simulations
+Version: 0.0.0.9000
+Authors@R: 
+    person("Patrick", "Bradley", , "bradley.720@osu.edu", role = c("aut", "cre"))
+Description: Defines functions and classes to make it easier to run simulations of phylogenetic comparative methods.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports: 
+    ape,
+    BiocGenerics,
+    dplyr,
+    methods,
+    pbapply,
+    POMS,
+    purrr,
+    repermulize,
+    S4Vectors,
+    SummarizedExperiment,
+    tibble,
+    treeio,
+    TreeSummarizedExperiment,
+    treeWAS
+Config/roxygen2/version: 8.1.0
