@@ -507,6 +507,10 @@ setClass("PCMPermutrateLMNoSD", contains="PCMPermutrateLM", prototype=list(which
 #' @export
 setClass("PCMPermutrateRLMNoSD", contains="PCMPermutrateRLM", prototype=list(which_pcm="permutrate-rlm-no-sd", sdFlag=FALSE))
 #' @export
+setClass("PCMPermutrateRLMNoES", contains="PCMPermutrateRLM", prototype=list(which_pcm="permutrate-rlm", extra_args=list(early_a=1000))) #NT
+#' @export
+setClass("PCMPermutrateLMNoES", contains="PCMPermutrateLM", prototype=list(which_pcm="permutrate-lm", extra_args=list(early_a=1000))) #NT
+#' @export
 setMethod("run", "PCMRepermulize", function(x) {
   if (x@sdFlag) { this_sd <- se(pheno(x)) } else { this_sd <- NULL }
   if (all(is.na(this_sd))) this_sd <- NULL
