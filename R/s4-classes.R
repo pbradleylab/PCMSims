@@ -624,7 +624,7 @@ setMethod("run", "PCMTreeWAS", function(x) {
     )[["elapsed"]]
   output_results <- purrr::imap(
     res[c("simultaneous", "terminal", "subsequent")], \(y, i) {
-      tibble::enframe(y$p.vals, value="pvalue", which_pcm="gene") |>
+      tibble::enframe(y$p.vals, value="pvalue", name="gene") |>
         dplyr::mutate(qvalue = p.adjust(pvalue, x@padj_method)) |>
         dplyr::mutate(group = i)
     }) |> dplyr::bind_rows() |>
