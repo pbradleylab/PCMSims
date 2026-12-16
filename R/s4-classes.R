@@ -570,20 +570,23 @@ setMethod("run", "PCMRobrtMM", function(x) {
 
 # PCMPOMS: Apply the POMS method. Note that here we actually do need a "counts" assay in x@data to be populated, since POMS doesn't use a phenotype, just the original dataset.
 #' @export
-setClass("PCMPOMS", contains="PCMTester", slots=list(group1="character", group2="character", env_column="character"), prototype=list(which_pcm="poms", group1="ctrl", group2="case", env_column="env"))
+setClass("PCMPOMS", contains="PCMTester", slots=list(group1="character", group2="character", env_column="character"), prototype=list(which_pcm="poms", group1="g1ctrl", group2="g2case", env_column="env"))
 #' @export
 setMethod("run", "PCMPOMS", function(x) {
   nc <- getOption("ncores")
   if (is.null(nc)) { nc <- 1 }
   tree_nodes <- ape::makeNodeLabel(tree(x))
+  md <- metadata(data(x))
+  g1s <- rownames(md)[md[, x@env_column] == x@group1]
+  g2s <- rownames(md)[md[, x@env_column] == x@group2]
   output_time <- system.time(
     res <- POMS::POMS_pipeline(
       #abun=data.frame(mtx(data(x))),
       abun=data.frame(mtx(x)),
       func=data.frame(t(mtx(genes(x)))),
       tree=tree_nodes,
-      group1_samples=metadata(data(x))[x@group1, x@env_column],
-      group2_samples=metadata(data(x))[x@group2, x@env_column],
+      group1_samples=g1s,
+      group2_samples=g2s,
       ncores=nc,
       min_num_tips=2,
       min_func_instances=2,
