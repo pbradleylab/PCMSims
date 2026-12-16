@@ -297,6 +297,11 @@ setMethod("mtx", "TreeSummarizedExperiment", \(x) {
   }
 })
 
+#' @export
+setMethod("metadata", "TreeSummarizedExperiment", \(x) {
+  colData(x)
+})
+
 
 # PCMResults: A class to hold the results of applying a PCM. Contains a tibble of results, some metadata about how they were generated, and the runtime.
 
