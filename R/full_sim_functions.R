@@ -341,7 +341,12 @@ classify_categories <- function(tbl, title="title", cutoffs=c(0.05, 0.1, 0.25)) 
   pos_gene_pv <- dplyr::filter(tbl, labels)$pvalue
 
   # neg_genes p-values should be higher, so they go first
-  if (is.numeric(neg_gene_pv) && is.numeric(pos_gene_pv)) {
+  if (
+    is.numeric(neg_gene_pv) &&
+    is.numeric(pos_gene_pv) &&
+    (length(na.omit(pos_gene_pv)) > 0) &&
+    (length(na.omit(neg_gene_pv)) > 0)
+  ) {
     auc <- (wilcox.test(neg_gene_pv, pos_gene_pv)$statistic /
       (length(pos_gene_pv) * length(neg_gene_pv)))
     auc_tbl <- tibble::tribble(
