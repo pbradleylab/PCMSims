@@ -577,6 +577,10 @@ setMethod("run", "PCMPOMS", function(x) {
   if (is.null(nc)) { nc <- 1 }
   tree_nodes <- ape::makeNodeLabel(tree(x))
   md <- metadata(data(x))
+  if ((x@group1=="") || (x@group2=="")) {
+    x@group1 <- levels(md[, x@env_column])[1]
+    x@group2 <- levels(md[, x@env_column])[2]
+  }
   g1s <- rownames(md)[md[, x@env_column] == x@group1]
   g2s <- rownames(md)[md[, x@env_column] == x@group2]
   output_time <- system.time(
